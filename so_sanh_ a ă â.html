@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bé vui học chữ a, ă, â</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0f9ff;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        .letter-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .letter-card:hover {
+            transform: scale(1.1);
+        }
+        .drop-zone {
+            border: 4px dashed #cbd5e1;
+            min-height: 150px;
+            transition: all 0.3s ease;
+        }
+        .drop-zone.active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- App Container -->
+    <div id="game-container" class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border-8 border-pink-200">
+        
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-pink-400 to-yellow-400 p-6 text-white text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">Bé vui học chữ a, ă, â</h1>
+            <p class="text-lg">Chủ đề: Bản thân tớ</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="p-6">
+            
+            <!-- Navigation Tabs -->
+            <div class="flex justify-center gap-4 mb-8">
+                <button onclick="showScreen('intro')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-full font-bold transition">Khám phá</button>
+                <button onclick="showScreen('compare')" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-full font-bold transition">So sánh</button>
+                <button onclick="showScreen('quiz')" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full font-bold transition">Thử tài</button>
+            </div>
+
+            <!-- Screen: Intro -->
+            <section id="screen-intro" class="screen block">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-700">Làm quen với các bạn chữ</h2>
+                    <p class="text-gray-500 italic">Nhấn vào từng chữ để xem đặc điểm nhé!</p>
+                </div>
+                <div class="grid grid-cols-3 gap-6">
+                    <div onclick="speak('Chữ a: Gồm một nét cong tròn khép kín và một nét móc ngược bên phải.')" class="letter-card bg-red-100 p-8 rounded-2xl text-center border-b-8 border-red-300">
+                        <span class="text-8xl font-bold text-red-500">a</span>
+                        <p class="mt-4 font-bold text-red-700">Bàn t<span class="underline">a</span>y</p>
+                    </div>
+                    <div onclick="speak('Chữ ă: Gồm một chữ a và có thêm cái mũ ngửa như hình trăng khuyết.')" class="letter-card bg-green-100 p-8 rounded-2xl text-center border-b-8 border-green-300">
+                        <span class="text-8xl font-bold text-green-500">ă</span>
+                        <p class="mt-4 font-bold text-green-700">M<span class="underline">ă</span>t</p>
+                    </div>
+                    <div onclick="speak('Chữ â: Gồm một chữ a và có thêm cái mũ úp xuống như cái nón.')" class="letter-card bg-purple-100 p-8 rounded-2xl text-center border-b-8 border-purple-300">
+                        <span class="text-8xl font-bold text-purple-500">â</span>
+                        <p class="mt-4 font-bold text-purple-700">Cái chân (Đầu gối - g<span class="underline">â</span>n)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Compare -->
+            <section id="screen-compare" class="screen hidden">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-blue-50 p-6 rounded-2xl border-2 border-blue-200">
+                        <h3 class="text-xl font-bold text-blue-700 mb-4 flex items-center">
+                            <span class="mr-2">🤝</span> Giống nhau
+                        </h3>
+                        <ul class="space-y-3 text-lg text-gray-700">
+                            <li class="flex items-center"><span class="text-blue-500 mr-2">●</span> Đều có 1 nét cong tròn khép kín.</li>
+                            <li class="flex items-center"><span class="text-blue-500 mr-2">●</span> Đều có 1 nét móc ngược bên phải.</li>
+                            <li class="flex items-center"><span class="text-blue-500 mr-2">●</span> Đều có cấu tạo nền tảng là chữ "a".</li>
+                        </ul>
+                    </div>
+                    <div class="bg-orange-50 p-6 rounded-2xl border-2 border-orange-200">
+                        <h3 class="text-xl font-bold text-orange-700 mb-4 flex items-center">
+                            <span class="mr-2">🌈</span> Khác nhau
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-3 bg-white rounded-lg shadow-sm border-l-4 border-red-400">
+                                <span class="font-bold text-red-600">Chữ a:</span> Không có mũ.
+                            </div>
+                            <div class="p-3 bg-white rounded-lg shadow-sm border-l-4 border-green-400">
+                                <span class="font-bold text-green-600">Chữ ă:</span> Có mũ ngửa (Trăng khuyết).
+                            </div>
+                            <div class="p-3 bg-white rounded-lg shadow-sm border-l-4 border-purple-400">
+                                <span class="font-bold text-purple-600">Chữ â:</span> Có mũ úp (Cái nón).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <div class="inline-block p-4 bg-yellow-100 rounded-full text-yellow-800 font-bold">
+                        💡 Mẹo nhớ: "a" trọc đầu, "ă" đội trăng, "â" đội nón!
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Quiz (Mini Game) -->
+            <section id="screen-quiz" class="screen hidden text-center">
+                <h3 id="quiz-question" class="text-2xl font-bold text-gray-800 mb-6">Bé hãy tìm "Chữ có cái mũ úp xuống"</h3>
+                
+                <div id="quiz-options" class="flex justify-center gap-10 py-10">
+                    <!-- Options will be injected here -->
+                </div>
+
+                <div id="quiz-feedback" class="h-10 text-xl font-bold"></div>
+            </section>
+
+        </main>
+
+        <!-- Footer Info -->
+        <footer class="p-4 bg-gray-50 border-t border-gray-100 flex justify-between items-center text-sm text-gray-400">
+            <span>© 2024 Giáo dục Mầm non</span>
+            <div id="score" class="text-blue-600 font-bold text-lg">Điểm của bé: 0</div>
+        </footer>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="modal" class="modal-overlay" onclick="closeModal()">
+        <div class="bg-white p-10 rounded-3xl text-center shadow-2xl transform transition-all scale-110 border-8 border-green-400">
+            <div id="modal-icon" class="text-8xl mb-4">🌟</div>
+            <h2 id="modal-text" class="text-3xl font-bold text-gray-800">Tuyệt vời!</h2>
+            <p class="mt-2 text-gray-500">Nhấn để tiếp tục nhé</p>
+        </div>
+    </div>
+
+    <script>
+        let currentScore = 0;
+        let quizStep = 0;
+
+        const questions = [
+            { q: 'Tìm chữ cái có "Cái mũ ngửa" giống mặt trăng?', a: 'ă' },
+            { q: 'Chữ nào "Không có mũ" trên đầu?', a: 'a' },
+            { q: 'Đâu là chữ cái có "Cái mũ úp" giống chiếc nón?', a: 'â' },
+            { q: 'Bộ phận "Bàn t_y" còn thiếu chữ gì?', a: 'a' },
+            { q: 'Bộ phận "Đôi m_t" còn thiếu chữ gì?', a: 'ă' }
+        ];
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+            document.getElementById('screen-' + screenId).classList.remove('hidden');
+            
+            if (screenId === 'quiz') {
+                quizStep = 0;
+                loadQuestion();
+            }
+        }
+
+        function loadQuestion() {
+            const currentQ = questions[quizStep];
+            const qEl = document.getElementById('quiz-question');
+            const optionsEl = document.getElementById('quiz-options');
+            
+            qEl.innerText = currentQ.q;
+            optionsEl.innerHTML = '';
+            
+            const letters = ['a', 'ă', 'â'];
+            letters.forEach(letter => {
+                const btn = document.createElement('div');
+                btn.className = "letter-card bg-white p-10 rounded-3xl shadow-lg border-4 border-gray-100 text-7xl font-bold cursor-pointer hover:border-blue-400";
+                btn.innerText = letter;
+                btn.onclick = () => checkAnswer(letter, currentQ.a);
+                optionsEl.appendChild(btn);
+            });
+
+            speak(currentQ.q);
+        }
+
+        function checkAnswer(selected, correct) {
+            if (selected === correct) {
+                currentScore += 10;
+                document.getElementById('score').innerText = `Điểm của bé: ${currentScore}`;
+                showModal("Chính xác! Bé giỏi quá!", "🌟", true);
+            } else {
+                showModal("Ồ, thử lại xem nào!", "🌸", false);
+            }
+        }
+
+        function showModal(text, icon, isCorrect) {
+            const modal = document.getElementById('modal');
+            const modalText = document.getElementById('modal-text');
+            const modalIcon = document.getElementById('modal-icon');
+            const modalContent = modal.querySelector('div');
+
+            modalText.innerText = text;
+            modalIcon.innerText = icon;
+            modalContent.className = isCorrect ? 
+                "bg-white p-10 rounded-3xl text-center shadow-2xl border-8 border-green-400" : 
+                "bg-white p-10 rounded-3xl text-center shadow-2xl border-8 border-red-400";
+            
+            modal.style.display = 'flex';
+            
+            if (isCorrect) {
+                quizStep = (quizStep + 1) % questions.length;
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            if (document.getElementById('screen-quiz').classList.contains('hidden') === false) {
+                loadQuestion();
+            }
+        }
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'vi-VN';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Initialize
+        window.onload = () => {
+            speak("Chào các bé! Chúng mình cùng học chữ cái a, ă, â nhé!");
+        };
+    </script>
+</body>
+</html>
